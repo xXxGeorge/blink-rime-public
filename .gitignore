@@ -1,0 +1,28 @@
+# macOS
+.DS_Store
+
+# Neovim local logs / runtime artifacts
+.nvimlog
+*.log
+*.sock
+
+# Rust / Cargo build outputs
+target/
+helper/target/
+
+# Local helper runtime data
+.blink-rime/
+.cache/
+tmp/
+
+# Local test / scratch overrides
+test/minimal/init.local.lua
+test/minimal/*_local.lua
+test/minimal/*_backup.lua
+
+# Editor / tooling
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

@@ -1,0 +1,29 @@
+*blink-rime.txt*  English-first Chinese input for blink.nvim
+
+INTRODUCTION                                                    *blink-rime*
+
+    blink-rime is an in-progress plugin scaffold.
+    The current repository state focuses on architecture, not a finished user flow.
+
+MODULES
+
+    lua/blink-rime/init.lua
+        setup entrypoint
+
+    lua/blink-rime/source.lua
+        source lifecycle independent from editor adapter details
+
+    lua/blink-rime/helper/
+        helper client/service placeholders
+
+COMMANDS
+
+    :BlinkRimeStatus
+        Show scaffold status.
+
+    :BlinkRimeReset
+        Reset current buffer session state.
+
+FUTURE WORK
+
+    See PLAN.md in the repository root.
