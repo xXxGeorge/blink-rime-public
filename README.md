@@ -1,5 +1,7 @@
 # blink-rime
 
+Chinese documentation: [README.zh-CN.md](./README.zh-CN.md)
+
 `blink-rime` is a Chinese input plugin for Neovim built on top of `blink.nvim`. It does not try to implement a full IME frontend. Instead, it uses this workflow:
 
 1. Type pinyin directly into the buffer
@@ -261,6 +263,24 @@ When things are working, it should typically show:
 - socket path
 - Rime version
 - shared data dir
+
+## Cold Start Note
+
+After a full system reboot, the helper process and its Unix socket no longer exist. The first Markdown buffer may trigger `blink.cmp` before the helper has finished starting Rime and binding the socket.
+
+In that short window, Neovim may show:
+
+```text
+Vim:connection failed: connection refused
+```
+
+If `:BlinkRimeStatus` later reports `state = "ready"`, the configuration is usually correct and the helper is already usable. This is a startup timing issue, not a missing helper binary or a wrong `socket_path`.
+
+Practical checks:
+
+- wait briefly after opening the first Markdown buffer
+- run `:BlinkRimeStatus` once to force helper startup and inspect status
+- verify that `helper.executable` points to the compiled helper binary
 
 ## Using `autocmd` to Control Scope
 

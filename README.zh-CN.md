@@ -262,6 +262,24 @@ return {
 - Rime 版本
 - shared data dir
 
+## 冷启动说明
+
+完整重启系统后，之前的 helper 进程和 Unix socket 都会消失。第一次打开 Markdown buffer 时，`blink.cmp` 可能会比 helper 完成 Rime 初始化和 socket 监听更早触发补全请求。
+
+在这个很短的窗口期里，Neovim 可能显示找不到 helper 或是：
+
+```text
+Vim:connection failed: connection refused
+```
+
+如果稍后执行 `:BlinkRimeStatus` 能看到 `state = "ready"`，通常说明配置是正确的，helper 已经可用。这种情况一般不是 helper 二进制丢失，也不是 `socket_path` 写错，而是首次启动时机问题。
+
+可以这样处理：
+
+- 打开第一个 Markdown buffer 后稍等片刻
+- 执行一次 `:BlinkRimeStatus`，主动拉起 helper 并检查状态
+- 确认 `helper.executable` 指向编译后的 helper 二进制
+
 ## 用 `autocmd` 控制启用范围
 
 如果你不想只靠 `blink.cmp` 的 source 组合控制范围，也可以额外用 buffer 级开关：
